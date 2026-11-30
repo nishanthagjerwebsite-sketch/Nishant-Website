@@ -51,12 +51,12 @@ Videos on `media.html` are YouTube embeds that load on click (youtube-nocookie).
 
 `play.html` has one kit: Nishant's **Mapex Saturn Evolution in Tuscan Yellow**, as his own photo (`assets/kits/mapex-saturn.jpg`) with every drum and cymbal mapped as a clickable hotspot.
 
-**Library panel.** There is no scrolling in it. Choose a category (Drums, Hi-hat, Cymbals), then a part, and that part's sounds are listed. Clicking a part on the kit or in the setup list opens the matching group. Each sound shows its length and, when it is on a part, which part.
+**Library panel.** There is no scrolling in it. Choose a category (Drums, Hi-hat, Cymbals), then a part, and that part's sounds are listed. Clicking a part on the kit opens the matching group. Each sound shows its length and, when it is on a part, which part.
 
-**Swapping sounds.** The Sound library lists real drum recordings grouped by the part they fit (kick, snare, side snare, rack toms, floor toms, hi-hat closed/open/pedal, crash, ride, china, splash). Drag a sound onto a part to change what that part plays. A sound only fits parts of its own group, so a kick sound can't be dropped on the snare: while you drag, the matching parts glow and the rest are dimmed. Each row of "Your setup" also has a dropdown (keyboard and phone friendly) and a play button. Choices are remembered in the browser; "Reset all sounds" restores the defaults. On phones the kit stays pinned while the library scrolls, and the dotted handle is the drag grip.
+**Swapping sounds.** The Sound library lists real drum recordings grouped by the part they fit (kick, snare, side snare, rack toms, floor toms, hi-hat closed/open/pedal, crash, ride, china, splash). Drag a sound onto a part to change what that part plays. A sound only fits parts of its own group, so a kick sound can't be dropped on the snare: while you drag, the matching parts glow and the rest are dimmed. Choices are remembered in the browser; "Reset all sounds" restores the defaults. On phones the kit stays pinned while the library scrolls, and the dotted handle is the drag grip.
 
 **Where things live**
-- `js/drumkit/kit-config.js`: the kit's parts (size, keys, sound group, hotspot ellipse on the photo). Add `?debug` to the Play page URL (`/play?debug`) to outline every hotspot, then nudge the numbers. A part with no hotspot (one that isn't visible in the photo) is still playable from its key and the setup list.
+- `js/drumkit/kit-config.js`: the kit's parts (size, keys, sound group, hotspot ellipse on the photo). Add `?debug` to the Play page URL (`/play?debug`) to outline every hotspot, then nudge the numbers. A part with no hotspot (one that isn't visible in the photo) is still playable from its key.
 - `assets/sounds/library/`: the sounds plus `manifest.json` (groups and sound names). **To add your own sounds**, drop a WAV in that folder and add an entry to the right group in `manifest.json`. They appear in the library straight away.
 - `npm run samples` rebuilds the library from the recordings in `Sounds/` (edit the `GROUPS` table in `tools/import-samples.js` to change which are included).
 

@@ -8,29 +8,29 @@
       "sounds": [
         {
           "id": "kick-d6-hard-1",
-          "name": "D6 kick",
+          "name": "Kick drum 22″",
           "tag": "Hard 1",
           "file": "kick-d6-hard-1.wav",
           "seconds": 1.14
         },
         {
           "id": "kick-d6-hard-2",
-          "name": "D6 kick",
+          "name": "Kick drum 22″",
           "tag": "Hard 2",
           "file": "kick-d6-hard-2.wav",
           "seconds": 1.14
         },
         {
           "id": "kick-d6-normal",
-          "name": "D6 kick",
+          "name": "Kick drum 22″",
           "tag": "Normal",
           "file": "kick-d6-normal.wav",
           "seconds": 0.9
         },
         {
           "id": "kick-ba19-hard",
-          "name": "BA19 kick",
-          "tag": "Hard",
+          "name": "Kick drum 22″",
+          "tag": "Hard 3",
           "file": "kick-ba19-hard.wav",
           "seconds": 1.14
         }

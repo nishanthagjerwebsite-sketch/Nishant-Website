@@ -5,7 +5,7 @@
 // A sound can only be dropped on a part whose `group` matches the sound's group (see assets/sounds/library/manifest.json).
 // `sound` is the part's default sound; without it the first sound of its group is used.
 // `tip: 'below'` puts the hover label under the part instead of above it (used where the label above would cover another drum).
-// A part without a hotspot isn't visible in the photo, but can still be played from its key or the setup list.
+// A part without a hotspot isn't visible in the photo, but can still be played from its key.
 // Add ?debug to the Play page URL to outline every hotspot when you want to nudge one.
 export const KIT = {
   name: 'Mapex Saturn Evolution',
@@ -55,8 +55,3 @@ export const PARTS = [
 export const DRAW_ORDER = ['kick', 'floor-16', 'floor-18', 'snare-2', 'snare', 'tom-8', 'tom-12', 'tom-13', 'tom-10',
   'splash', 'crash-4', 'ride', 'crash', 'crash-2', 'crash-3', 'china', 'hihat-foot', 'hihat-open', 'hihat-closed'];
 
-// Which section of the setup list each part belongs to.
-export const SETUP_SECTIONS = [
-  { title: 'Drums', parts: ['kick', 'snare', 'snare-2', 'tom-8', 'tom-12', 'tom-13', 'tom-10', 'floor-16', 'floor-18'] },
-  { title: 'Hi-hat and cymbals', parts: ['hihat-closed', 'hihat-open', 'hihat-foot', 'splash', 'crash-3', 'crash', 'crash-2', 'ride', 'china', 'crash-4'] },
-];

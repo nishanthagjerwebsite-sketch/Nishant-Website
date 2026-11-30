@@ -1,12 +1,11 @@
-// The sound library, the setup list, and the drag-and-drop between them.
+// The sound library and dragging its sounds onto the kit.
 // A sound can only be dropped on a part of the same group; the Play page highlights the valid targets while you drag.
 // Dragging uses pointer events (works with mouse and touch; on touch, use the grip handle so the list can still scroll).
-// Every row in the setup list also has a dropdown, so keyboard and screen-reader users can change sounds without dragging.
 const PLAY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const partName = (p) => (p.size ? `${p.label} ${p.size}` : p.label);
 
-export function initLibraryUI(api, { libraryEl, setupEl, toastEl, sections }) {
+export function initLibraryUI(api, { libraryEl, toastEl }) {
   const { groups, sounds, parts } = api;
   const partById = new Map(parts.map((p) => [p.id, p]));
   let toastTimer;
@@ -81,29 +80,9 @@ export function initLibraryUI(api, { libraryEl, setupEl, toastEl, sections }) {
     const next = list[(list.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length];
     next.focus(); next.click(); e.preventDefault();
   });
-  // when you pick a part in the setup list, the library jumps to the group that fits it
+  // when you pick a part on the kit, the library jumps to the group that fits it
   api.showGroup = showGroup;
   showGroup(groups[0].id);
-
-  // ---------------- setup list ----------------
-  setupEl.innerHTML = sections.map((sec) => `
-    <section class="setup-section">
-      <h3>${esc(sec.title)}</h3>
-      <ul class="setup-list">${sec.parts.map((id) => {
-        const p = partById.get(id);
-        const keys = p.keys.join(' / ').toUpperCase();
-        const has = groups.find((g) => g.id === p.group).sounds.length > 0;
-        const opts = groups.find((g) => g.id === p.group).sounds.map((s) => `<option value="${s.id}">${esc(s.name)} · ${esc(s.tag)}</option>`).join('') || '<option value="">No sound yet</option>';
-        return `
-        <li class="srow" data-part="${p.id}" data-group="${p.group}">
-          <div class="srow__name"><strong>${esc(p.label)}</strong>${p.size ? `<span class="srow__size">${esc(p.size)}</span>` : ''}${p.hotspot ? '' : '<span class="srow__note">not in the photo</span>'}</div>
-          <kbd class="srow__keys">${keys}</kbd>
-          <label class="visually-hidden" for="sel-${p.id}">Sound for ${esc(partName(p))}</label>
-          <select id="sel-${p.id}" data-select${has ? '' : ' disabled'}>${opts}</select>
-          <button class="srow__play" type="button"${has ? '' : ' disabled'} aria-label="Play ${esc(partName(p))}">${PLAY_ICON}</button>
-        </li>`;
-      }).join('')}</ul>
-    </section>`).join('');
 
   // ---------------- keep everything in sync with the current assignment ----------------
   function sync() {
@@ -111,7 +90,6 @@ export function initLibraryUI(api, { libraryEl, setupEl, toastEl, sections }) {
     parts.forEach((p) => {
       const snd = api.soundOf(p.id);
       const sid = snd?.id || '';
-      setupEl.querySelector(`.srow[data-part="${p.id}"] select`).value = sid;
       if (!usedBy.has(sid)) usedBy.set(sid, []);
       usedBy.get(sid).push(p.size ? `${p.label.replace(/ (closed|open)$/, '')} ${p.size}` : p.label);
       const el = document.querySelector(`.piece[data-piece="${p.id}"]`);
@@ -126,17 +104,7 @@ export function initLibraryUI(api, { libraryEl, setupEl, toastEl, sections }) {
   api.onChange(sync);
   sync();
 
-  setupEl.addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-select]');
-    if (!sel) return;
-    api.assign(sel.closest('.srow').dataset.part, sel.value, { announce: true });
-  });
-  setupEl.addEventListener('click', (e) => {
-    const b = e.target.closest('.srow__play');
-    if (b) api.play(b.closest('.srow').dataset.part);
-  });
-  // clicking a part on the kit or in the setup list also opens the matching group in the library
-  setupEl.addEventListener('focusin', (e) => { const r = e.target.closest('.srow'); if (r) showGroup(r.dataset.group); });
+  // clicking a part on the kit opens the matching group in the library
   document.querySelector('.ws-kit')?.addEventListener('pointerdown', (e) => { const el = e.target.closest('.piece'); if (el && !document.documentElement.classList.contains('is-dragging')) showGroup(el.dataset.group); });
   let previewTimer;
   libraryEl.addEventListener('click', (e) => {
@@ -153,8 +121,8 @@ export function initLibraryUI(api, { libraryEl, setupEl, toastEl, sections }) {
 
   // ---------------- drag and drop ----------------
   let drag = null;
-  const targetAt = (x, y) => document.elementFromPoint(x, y)?.closest('.piece, .srow') || null;
-  const targetPart = (el) => partById.get(el.dataset.piece || el.dataset.part);
+  const targetAt = (x, y) => document.elementFromPoint(x, y)?.closest('.piece') || null;
+  const targetPart = (el) => partById.get(el.dataset.piece);
 
   function endDrag() {
     if (!drag) return;
@@ -212,7 +180,7 @@ export function initLibraryUI(api, { libraryEl, setupEl, toastEl, sections }) {
     document.body.append(ghost);
     item.classList.add('is-source');
     document.documentElement.classList.add('is-dragging');
-    document.querySelectorAll(`.piece[data-group="${group}"], .srow[data-group="${group}"]`).forEach((el) => el.classList.add('is-target'));
+    document.querySelectorAll(`.piece[data-group="${group}"]`).forEach((el) => el.classList.add('is-target'));
     drag = { item, sound, group, ghost, over: null };
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);

@@ -19,10 +19,10 @@ const NH_DIR = process.env.NH_DIR || path.resolve(path.dirname(fileURLToPath(imp
 // group: id, label, note, shape [max seconds, target loudness dBFS, tail fade ms], sounds [id, name, tag, file in the Sounds folder]
 const GROUPS = [
   { id: 'kick', label: 'Kick drum', note: 'Fits the 22″ kick', shape: [1.2, -10.5, 120], sounds: [
-    ['kick-d6-hard-1', 'D6 kick', 'Hard 1', 'KICK/HARD D6-001.wav'],
-    ['kick-d6-hard-2', 'D6 kick', 'Hard 2', 'KICK/HARD D6-003.wav'],
-    ['kick-d6-normal', 'D6 kick', 'Normal', 'KICK/NORMAL D6-002.wav'],
-    ['kick-ba19-hard', 'BA19 kick', 'Hard', 'KICK/HARD BA19 -001.wav'],
+    ['kick-d6-hard-1', 'Kick drum 22″', 'Hard 1', 'KICK/HARD D6-001.wav'],
+    ['kick-d6-hard-2', 'Kick drum 22″', 'Hard 2', 'KICK/HARD D6-003.wav'],
+    ['kick-d6-normal', 'Kick drum 22″', 'Normal', 'KICK/NORMAL D6-002.wav'],
+    ['kick-ba19-hard', 'Kick drum 22″', 'Hard 3', 'KICK/HARD BA19 -001.wav'],
   ] },
   { id: 'snare', label: 'Snare', note: 'Fits the 14″ snare', shape: [2.0, -10.5, 250], sounds: [
     ['snare-solidus', 'Solidus B', 'Rimshot 3', 'SNARE/SOLIDUS B RIMSHOT 3 .wav'],

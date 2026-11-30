@@ -1,5 +1,5 @@
 import { AudioEngine } from './audio-engine.js';
-import { KIT, PARTS, DRAW_ORDER, SETUP_SECTIONS } from './kit-config.js';
+import { KIT, PARTS, DRAW_ORDER } from './kit-config.js';
 import { buildKit, flash } from './kit-view.js';
 import { initLibraryUI, partName } from './library-ui.js';
 
@@ -130,12 +130,10 @@ export async function initDrumKit() {
     el.addEventListener('blur', hideTip);
   }));
 
-  // ---- library + setup list + drag and drop ----
+  // ---- library + drag and drop ----
   initLibraryUI(api, {
     libraryEl: document.querySelector('[data-library]'),
-    setupEl: document.querySelector('[data-setup]'),
     toastEl: document.querySelector('[data-toast]'),
-    sections: SETUP_SECTIONS,
   });
 
   // ---- keyboard: active while the kit is on screen ----
