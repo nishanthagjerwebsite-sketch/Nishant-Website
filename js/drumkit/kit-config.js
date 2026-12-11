@@ -25,6 +25,16 @@ export const KIT = {
   ],
 };
 
+// Mix: volume of each sound group in decibels. The crash and china samples are recorded 5-8 dB hotter than the
+// drums, so the drums are lifted and the loudest cymbals eased back. 0 = as recorded.
+export const MIX_DB = {
+  kick: 7, snare: 8, 'snare-2': 7,
+  'tom-8': 6, 'tom-10': 6, 'tom-12': 6, 'tom-13': 6, 'tom-16': 6, 'tom-18': 6,
+  'hihat-closed': 0, 'hihat-open': 0, 'hihat-foot': 5,
+  ride: 0, crash: -3, china: -3, splash: -2,
+};
+export const mixGain = (group) => 10 ** ((MIX_DB[group] || 0) / 20);
+
 export const PARTS = [
   // ---- drums ----
   { id: 'kick',      label: 'Kick drum',         size: '22″', group: 'kick',        kind: 'drum', big: true, keys: ['x', 'z'], tip: 'below', hotspot: { cx: 695, cy: 650, rx: 128, ry: 150 } },

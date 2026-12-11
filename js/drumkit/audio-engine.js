@@ -1,6 +1,6 @@
 // Web Audio engine: cached sample decoding, polyphonic one-shot voices, choke groups, master volume.
 // Output makeup gain: the samples are loudness-matched, and the compressor/limiter downstream catches peaks.
-const MAKEUP = 1.4;
+const MAKEUP = 1.2; // per-group mix gains live in kit-config.js (MIX_DB)
 
 export class AudioEngine {
   constructor() {

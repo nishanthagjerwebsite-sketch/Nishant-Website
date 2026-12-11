@@ -1,5 +1,5 @@
 import { AudioEngine } from './audio-engine.js';
-import { KIT, PARTS, DRAW_ORDER } from './kit-config.js';
+import { KIT, PARTS, DRAW_ORDER, mixGain } from './kit-config.js';
 import { buildKit, flash } from './kit-view.js';
 import { initLibraryUI, partName } from './library-ui.js';
 
@@ -54,12 +54,14 @@ export async function initDrumKit() {
       if (part.view.art || part.view.glow) flash(part);
       if (!snd) return;
       const buf = engine.buffers.get(snd.url);
-      if (buf) engine.play(partId, buf, { chokes: part.chokes });
-      else engine.load(snd.url).then((b) => b && engine.play(partId, b, { chokes: part.chokes }));
+      const opts = { chokes: part.chokes, gain: mixGain(snd.group) };
+      if (buf) engine.play(partId, buf, opts);
+      else engine.load(snd.url).then((b) => b && engine.play(partId, b, opts));
     },
     preview(soundId) {
       engine.unlock();
-      engine.load(sounds.get(soundId).url).then((b) => b && engine.play('preview', b, { chokes: ['preview'] }));
+      const snd = sounds.get(soundId);
+      engine.load(snd.url).then((b) => b && engine.play('preview', b, { chokes: ['preview'], gain: mixGain(snd.group) }));
     },
     assign(partId, soundId, { announce = false } = {}) {
       const part = partById.get(partId), snd = sounds.get(soundId);
