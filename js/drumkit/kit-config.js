@@ -30,8 +30,8 @@ export const KIT = {
 export const MIX_DB = {
   kick: 7, snare: 8, 'snare-2': 7,
   'tom-8': 6, 'tom-10': 6, 'tom-12': 6, 'tom-13': 6, 'tom-16': 6, 'tom-18': 6,
-  'hihat-closed': 0, 'hihat-open': 0, 'hihat-foot': 5,
-  ride: 0, crash: -3, china: -3, splash: -2,
+  'hihat-closed': -2, 'hihat-open': -3, 'hihat-foot': 5,
+  ride: -3, crash: -7, china: -7, splash: -5,
 };
 export const mixGain = (group) => 10 ** ((MIX_DB[group] || 0) / 20);
 
